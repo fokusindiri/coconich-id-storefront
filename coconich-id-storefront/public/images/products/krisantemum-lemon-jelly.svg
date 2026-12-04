@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#fefefe"/>
+      <stop offset="65%" stop-color="#f7efe6"/>
+      <stop offset="100%" stop-color="#ebd8c5"/>
+    </radialGradient>
+    <linearGradient id="shellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a4726"/>
+      <stop offset="55%" stop-color="#73391c"/>
+      <stop offset="100%" stop-color="#4e2410"/>
+    </linearGradient>
+    <linearGradient id="jellyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f2ebe2" stop-opacity="0.98"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#73391c" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgGrad)"/>
+  <circle cx="400" cy="400" r="290" fill="none" stroke="#d1a47a" stroke-opacity="0.25" stroke-width="1.5"/>
+  
+    <g filter="url(#softShadow)">
+      <polygon points="285,325 515,325 482,585 318,585" fill="#ffffff" stroke="#d1a47a" stroke-width="4"/>
+      <polygon points="291,365 509,365 480,580 320,580" fill="#f6dfa4" opacity="0.85"/>
+      <rect x="275" y="315" width="250" height="16" rx="8" fill="#73391c"/>
+      <circle cx="435" cy="365" r="44" fill="#f2c94c" stroke="#fefefe" stroke-width="5"/>
+      <circle cx="435" cy="365" r="30" fill="none" stroke="#fefefe" stroke-width="2" stroke-dasharray="10 8"/>
+      <circle cx="365" cy="475" r="26" fill="#fff8e1"/>
+      <circle cx="365" cy="475" r="10" fill="#d49b27"/>
+    </g>
+    
+  <text x="400" y="725" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#73391c" opacity="0.75">COCONICH.ID</text>
+  <text x="400" y="752" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" letter-spacing="2" fill="#8e4a28" opacity="0.65">KRISANTEMUM LEMON JELLY</text>
+</svg>

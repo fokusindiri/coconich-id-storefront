@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #73391c;
+  --color-secondary: #d1a47a;
+  --color-background: #fefefe;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fefefe;
+  color: #2c1810;
+}
+
+body {
+  background-color: #fefefe;
+  color: #2c1810;
+  font-feature-settings: "kern" 1, "liga" 1;
+}

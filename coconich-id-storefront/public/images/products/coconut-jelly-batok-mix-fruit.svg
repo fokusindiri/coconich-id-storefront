@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#fefefe"/>
+      <stop offset="65%" stop-color="#f7efe6"/>
+      <stop offset="100%" stop-color="#ebd8c5"/>
+    </radialGradient>
+    <linearGradient id="shellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a4726"/>
+      <stop offset="55%" stop-color="#73391c"/>
+      <stop offset="100%" stop-color="#4e2410"/>
+    </linearGradient>
+    <linearGradient id="jellyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f2ebe2" stop-opacity="0.98"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#73391c" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgGrad)"/>
+  <circle cx="400" cy="400" r="290" fill="none" stroke="#d1a47a" stroke-opacity="0.25" stroke-width="1.5"/>
+  
+    <g filter="url(#softShadow)">
+      <path d="M200,385 C200,525 290,595 400,595 C510,595 600,525 600,385 Z" fill="url(#shellGrad)"/>
+      <ellipse cx="400" cy="385" rx="200" ry="62" fill="#d1a47a"/>
+      <ellipse cx="400" cy="385" rx="188" ry="54" fill="#f7efe6"/>
+      <ellipse cx="400" cy="388" rx="176" ry="47" fill="url(#jellyGrad)"/>
+      <rect x="315" y="362" width="38" height="28" rx="8" fill="#f4b43a" transform="rotate(-12 315 362)"/>
+      <rect x="435" y="365" width="36" height="26" rx="8" fill="#f4b43a" transform="rotate(14 435 365)"/>
+      <circle cx="385" cy="368" r="20" fill="#d94e4e"/>
+      <circle cx="385" cy="368" r="7" fill="#f7b2b2"/>
+      <circle cx="422" cy="392" r="18" fill="#7ba043"/>
+      <circle cx="422" cy="392" r="7" fill="#d9ebc0"/>
+      <circle cx="348" cy="395" r="16" fill="#d94e4e"/>
+      <path d="M385,342 C398,325 415,328 418,340 C405,346 393,348 385,342 Z" fill="#5e7a52"/>
+    </g>
+    
+  <text x="400" y="725" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#73391c" opacity="0.75">COCONICH.ID</text>
+  <text x="400" y="752" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" letter-spacing="2" fill="#8e4a28" opacity="0.65">COCONUT JELLY BATOK MIX FRUIT</text>
+</svg>
