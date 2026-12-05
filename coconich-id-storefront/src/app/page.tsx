@@ -1,218 +1,171 @@
 import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import {
-  MapPin,
-  Clock,
-  Phone,
-  Mail,
-  ExternalLink,
+  ArrowRight,
+  Sparkles,
   MessageCircle,
+  Leaf,
+  Clock,
+  MapPin,
 } from "lucide-react";
 import { BUSINESS_INFO } from "@/config/business";
+import { PRODUCTS } from "@/data/products";
+import ProductCard from "@/components/ProductCard";
 
 export const metadata: Metadata = {
-  title: "Kontak & Lokasi",
-  description: `Hubungi ${BUSINESS_INFO.brand} melalui WhatsApp, email, Instagram, TikTok, atau kunjungi alamat kami di ${BUSINESS_INFO.address}, ${BUSINESS_INFO.operatingArea}.`,
+  title: `${BUSINESS_INFO.brand} — Fresh Coconut Dessert`,
+  description: `Nikmati aneka dessert kelapa muda segar, jelly kelapa batok, puding kelapa, dan menu pilihan ${BUSINESS_INFO.brand} di ${BUSINESS_INFO.operatingArea}.`,
 };
 
-function IgLogo() {
+export default function HomePage() {
+  const featuredProducts = PRODUCTS.filter((item) => item.featured).slice(0, 6);
+  const displayProducts =
+    featuredProducts.length > 0 ? featuredProducts : PRODUCTS.slice(0, 6);
+
   return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  );
-}
+    <div className="bg-background text-ink">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-secondary/25 bg-cream/60">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+          <div className="space-y-6 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/40 bg-background px-3.5 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-soft">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Fresh Coconut Dessert • {BUSINESS_INFO.operatingArea}</span>
+            </div>
 
-function TikTokLogo() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
-    </svg>
-  );
-}
+            <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-primary sm:text-5xl">
+              Kesegaran Kelapa Muda Pilihan dalam Setiap Sajian
+            </h1>
 
-export default function KontakPage() {
-  return (
-    <div className="py-12 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary/75">
-            Hubungi Kami
-          </span>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-primary sm:text-4xl">
-            Kontak & Lokasi {BUSINESS_INFO.brand}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-ink/75 sm:text-base">
-            Punya pertanyaan seputar menu atau ingin melakukan pemesanan? Hubungi kami melalui kanal resmi di bawah ini.
-          </p>
-        </div>
+            <p className="max-w-xl text-sm leading-relaxed text-ink/80 sm:text-base">
+              {BUSINESS_INFO.brand} menyajikan kreasi jelly kelapa batok, puding
+              kelapa lembut, dan hidangan segar harian dengan cita rasa alami yang
+              pas dinikmati kapan saja.
+            </p>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {/* WhatsApp */}
-            <a
-              href={BUSINESS_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border border-secondary/40 bg-cream/70 p-6 transition hover:border-primary hover:bg-background hover:shadow-soft"
-            >
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-background transition group-hover:bg-primary-dark">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <h2 className="mt-4 font-serif text-lg font-bold text-ink">
-                  WhatsApp Bisnis
-                </h2>
-                <p className="mt-1 text-sm font-medium text-primary">
-                  {BUSINESS_INFO.whatsappDisplay}
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:underline">
-                Chat Sekarang <ExternalLink className="h-3.5 w-3.5" />
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <Link
+                href="/produk"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-background shadow-soft transition hover:bg-primary-dark"
+              >
+                <span>Lihat Menu</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <a
+                href={BUSINESS_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background px-6 py-3.5 text-sm font-semibold text-primary transition hover:border-primary hover:bg-cream"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Pesan via WhatsApp</span>
+              </a>
+            </div>
+
+            <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-secondary/30 pt-5 text-xs font-medium text-ink/70">
+              <span className="inline-flex items-center gap-1.5">
+                <Leaf className="h-4 w-4 text-primary" />
+                Kelapa Muda Fresh Setiap Hari
               </span>
-            </a>
-
-            {/* Email */}
-            <a
-              href={`mailto:${BUSINESS_INFO.email}`}
-              className="group flex flex-col justify-between rounded-2xl border border-secondary/40 bg-cream/70 p-6 transition hover:border-primary hover:bg-background hover:shadow-soft"
-            >
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-background transition group-hover:bg-primary-dark">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <h2 className="mt-4 font-serif text-lg font-bold text-ink">
-                  Email
-                </h2>
-                <p className="mt-1 text-sm font-medium text-primary break-all">
-                  {BUSINESS_INFO.email}
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:underline">
-                Kirim Email <ExternalLink className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-4 w-4 text-primary" />
+                {BUSINESS_INFO.operatingHours}
               </span>
-            </a>
-
-            {/* Instagram */}
-            <a
-              href={BUSINESS_INFO.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border border-secondary/40 bg-cream/70 p-6 transition hover:border-primary hover:bg-background hover:shadow-soft"
-            >
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-background transition group-hover:bg-primary-dark">
-                  <IgLogo />
-                </div>
-                <h2 className="mt-4 font-serif text-lg font-bold text-ink">
-                  Instagram
-                </h2>
-                <p className="mt-1 text-sm font-medium text-primary">
-                  {BUSINESS_INFO.socials.instagramHandle}
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:underline">
-                Kunjungi Profil <ExternalLink className="h-3.5 w-3.5" />
-              </span>
-            </a>
-
-            {/* TikTok */}
-            <a
-              href={BUSINESS_INFO.socials.tiktok}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border border-secondary/40 bg-cream/70 p-6 transition hover:border-primary hover:bg-background hover:shadow-soft"
-            >
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-background transition group-hover:bg-primary-dark">
-                  <TikTokLogo />
-                </div>
-                <h2 className="mt-4 font-serif text-lg font-bold text-ink">
-                  TikTok
-                </h2>
-                <p className="mt-1 text-sm font-medium text-primary">
-                  {BUSINESS_INFO.socials.tiktokHandle}
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:underline">
-                Lihat Konten <ExternalLink className="h-3.5 w-3.5" />
-              </span>
-            </a>
+            </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-secondary/40 bg-cream p-7 shadow-soft">
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-center gap-2 text-primary">
-                    <MapPin className="h-5 w-5" />
-                    <h2 className="font-serif text-xl font-bold">
-                      Alamat & Area Operasional
-                    </h2>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/80">
-                    {BUSINESS_INFO.address}
-                    <br />
-                    {BUSINESS_INFO.operatingArea}
-                  </p>
-                </div>
-
-                <div className="border-t border-secondary/30 pt-5">
-                  <div className="flex items-center gap-2 text-primary">
-                    <Clock className="h-5 w-5" />
-                    <h2 className="font-serif text-xl font-bold">
-                      Jam Operasional
-                    </h2>
-                  </div>
-                  <p className="mt-2 text-sm text-ink/80">
-                    Setiap Hari: <strong>{BUSINESS_INFO.operatingHours}</strong>
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-8 space-y-3">
-                <a
-                  href={BUSINESS_INFO.socials.googleMaps}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-background transition hover:bg-primary-dark"
-                >
-                  <MapPin className="h-4 w-4" />
-                  <span>Buka di Google Maps</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-                <a
-                  href={BUSINESS_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-primary bg-background px-6 py-3 text-sm font-semibold text-primary transition hover:bg-secondary-soft"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Hubungi via WhatsApp</span>
-                </a>
-              </div>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-secondary/40 bg-cream shadow-card">
+              <Image
+                src="/images/hero-coconut.jpg"
+                alt={`${BUSINESS_INFO.brand} Fresh Coconut Dessert`}
+                fill
+                priority
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Menu Unggulan */}
+      <section className="py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary/75">
+                Pilihan Favorit
+              </span>
+              <h2 className="mt-1.5 font-serif text-3xl font-bold text-primary sm:text-4xl">
+                Menu Unggulan {BUSINESS_INFO.brand}
+              </h2>
+            </div>
+
+            <Link
+              href="/produk"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition hover:underline"
+            >
+              <span>Semua Produk</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {displayProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Keunggulan & Info Singkat */}
+      <section className="border-t border-secondary/25 bg-cream/50 py-14 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="rounded-2xl border border-secondary/35 bg-background p-6 shadow-soft">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream text-primary">
+                <Leaf className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 font-serif text-lg font-bold text-ink">
+                Bahan Segar & Berkualitas
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                Diproses dari kelapa muda pilihan dengan takaran pas agar
+                kesegaran alaminya tetap terasa di setiap suapan.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-secondary/35 bg-background p-6 shadow-soft">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream text-primary">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 font-serif text-lg font-bold text-ink">
+                Varian Unik & Modern
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                Mulai dari jelly kelapa dalam batok hingga puding dan menu
+                pelengkap yang cocok untuk camilan harian maupun acara.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-secondary/35 bg-background p-6 shadow-soft">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream text-primary">
+                <MapPin className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 font-serif text-lg font-bold text-ink">
+                Pemesanan Mudah di {BUSINESS_INFO.operatingArea}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                Pilih menu langsung di katalog, masukkan ke keranjang, lalu
+                kirim pesanan praktis melalui WhatsApp resmi kami.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
