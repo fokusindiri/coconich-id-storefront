@@ -115,7 +115,7 @@ export default function TentangKamiPage() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-secondary/40 bg-cream shadow-card">
                 <Image
-                  src="/images/hero-coconut.jpg"
+                  src="/images/hero-jelly-batok-utama.jpg"
                   alt={`Sajian segar ${BUSINESS_INFO.brand}`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

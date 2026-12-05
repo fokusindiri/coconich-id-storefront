@@ -19,3 +19,19 @@ body {
   color: #2c1810;
   font-feature-settings: "kern" 1, "liga" 1;
 }
+
+@keyframes marqueeSlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlow 45s linear infinite;
+  will-change: transform;
+}

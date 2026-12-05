@@ -65,7 +65,7 @@ export const PRODUCTS: Product[] = [
     image: "/images/coconut-jelly-cup.jpg",
     images: ["/images/coconut-jelly-cup.jpg"],
     status: "Tersedia",
-    featured: true,
+    featured: false,
   },
   {
     id: "prod-puding-kelapa",

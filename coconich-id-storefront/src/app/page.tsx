@@ -9,20 +9,55 @@ import {
   Leaf,
   Clock,
   MapPin,
+  Camera,
 } from "lucide-react";
 import { BUSINESS_INFO } from "@/config/business";
 import { PRODUCTS } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
 export const metadata: Metadata = {
-  title: `${BUSINESS_INFO.brand} — Fresh Coconut Dessert`,
-  description: `Nikmati aneka dessert kelapa muda segar, jelly kelapa batok, puding kelapa, dan menu pilihan ${BUSINESS_INFO.brand} di ${BUSINESS_INFO.operatingArea}.`,
+  title: `${BUSINESS_INFO.brand} â€” Fresh Coconut Dessert`,
+  description: `Nikmati aneka dessert kelapa muda segar, jelly kelapa batok, puding kelapa, dan menu pilihan ${BUSINESS_INFO.brand} di Jakarta Barat.`,
 };
+
+const PHOTO_TESTIMONIALS = [
+  {
+    id: "testi-1",
+    caption: "Testimoni Pelanggan #1",
+    note: "Ulasan pelanggan Coconich.id",
+    image: "/images/testimoni-1.jpg",
+  },
+  {
+    id: "testi-2",
+    caption: "Testimoni Pelanggan #2",
+    note: "Ulasan pelanggan Coconich.id",
+    image: "/images/testimoni-2.jpg",
+  },
+  {
+    id: "testi-3",
+    caption: "Testimoni Pelanggan #3",
+    note: "Ulasan pelanggan Coconich.id",
+    image: "/images/testimoni-3.jpg",
+  },
+  {
+    id: "testi-4",
+    caption: "Testimoni Pelanggan #4",
+    note: "Ulasan pelanggan Coconich.id",
+    image: "/images/testimoni-4.jpg",
+  },
+  {
+    id: "testi-5",
+    caption: "Testimoni Pelanggan #5",
+    note: "Ulasan pelanggan Coconich.id",
+    image: "/images/testimoni-5.jpg",
+  },
+];
 
 export default function HomePage() {
   const featuredProducts = PRODUCTS.filter((item) => item.featured).slice(0, 6);
   const displayProducts =
     featuredProducts.length > 0 ? featuredProducts : PRODUCTS.slice(0, 6);
+  const marqueeTestimonials = [...PHOTO_TESTIMONIALS, ...PHOTO_TESTIMONIALS];
 
   return (
     <div className="bg-background text-ink">
@@ -32,7 +67,7 @@ export default function HomePage() {
           <div className="space-y-6 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-secondary/40 bg-background px-3.5 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-soft">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Fresh Coconut Dessert • {BUSINESS_INFO.operatingArea}</span>
+              <span>Fresh Coconut Dessert â€¢ Jakarta Barat</span>
             </div>
 
             <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-primary sm:text-5xl">
@@ -77,14 +112,15 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-secondary/40 bg-cream shadow-card">
+          <div className="flex justify-center lg:col-span-6 lg:justify-end">
+            <div className="relative aspect-square w-full max-w-[1080px] overflow-hidden rounded-3xl border border-secondary/45 bg-cream shadow-card ring-1 ring-ink/5">
               <Image
-                src="/images/hero-coconut.jpg"
-                alt={`${BUSINESS_INFO.brand} Fresh Coconut Dessert`}
+                src="/images/jelly-batok-utama.jpg"
+                alt={`Coconut Jelly Batok ${BUSINESS_INFO.brand}`}
                 fill
                 priority
-                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 540px"
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
               />
             </div>
           </div>
@@ -121,8 +157,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Keunggulan & Info Singkat */}
-      <section className="border-t border-secondary/25 bg-cream/50 py-14 sm:py-16">
+      {/* Keunggulan & Info Singkat (Di atas Testimoni) */}
+      <section className="border-t border-secondary/25 bg-cream/60 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="rounded-2xl border border-secondary/35 bg-background p-6 shadow-soft">
@@ -156,13 +192,58 @@ export default function HomePage() {
                 <MapPin className="h-5 w-5" />
               </div>
               <h3 className="mt-4 font-serif text-lg font-bold text-ink">
-                Pemesanan Mudah di {BUSINESS_INFO.operatingArea}
+                Pemesanan Mudah di Jakarta Barat
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/75">
                 Pilih menu langsung di katalog, masukkan ke keranjang, lalu
                 kirim pesanan praktis melalui WhatsApp resmi kami.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimoni Foto (Bergerak Slow) */}
+      <section className="overflow-hidden border-t border-secondary/25 bg-cream/40 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary/75">
+                <Camera className="h-3.5 w-3.5" />
+                Kata Mereka
+              </span>
+              <h2 className="mt-1.5 font-serif text-3xl font-bold text-primary sm:text-4xl">
+                Testimoni Pelanggan {BUSINESS_INFO.brand}
+              </h2>
+            </div>
+            <p className="text-xs text-ink/65 sm:text-sm">
+              Dokumentasi & ulasan pelanggan
+            </p>
+          </div>
+        </div>
+
+        <div className="relative mt-8 w-full overflow-hidden">
+          <div className="animate-marquee-slow gap-4 px-4 hover:[animation-play-state:paused] sm:gap-5 sm:px-6">
+            {marqueeTestimonials.map((item, idx) => (
+              <article
+                key={`${item.id}-${idx}`}
+                className="group flex w-[220px] shrink-0 flex-col overflow-hidden rounded-2xl border border-secondary/35 bg-background shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card sm:w-[240px]"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream">
+                  <Image
+                    src={item.image}
+                    alt={item.caption}
+                    fill
+                    sizes="240px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3.5">
+                  <p className="text-xs font-bold text-ink">{item.caption}</p>
+                  <p className="mt-0.5 text-[11px] text-ink/60">{item.note}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
