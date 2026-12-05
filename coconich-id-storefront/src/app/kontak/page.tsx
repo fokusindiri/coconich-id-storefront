@@ -183,4 +183,46 @@ export default function KontakPage() {
                 <div>
                   <div className="flex items-center gap-2 text-primary">
                     <MapPin className="h-5 w-5" />
-                    <h2 className
+                    <h2 className="font-serif text-xl font-bold text-ink">
+                      Lokasi & Area Layanan
+                    </h2>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                    {BUSINESS_INFO.address}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-primary">
+                    Area layanan: {BUSINESS_INFO.operatingArea}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-2 text-primary">
+                    <Clock className="h-5 w-5" />
+                    <h2 className="font-serif text-xl font-bold text-ink">
+                      Jam Operasional
+                    </h2>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                    {BUSINESS_INFO.operatingHours}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-secondary/30">
+                <a
+                  href={BUSINESS_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-background transition hover:bg-primary-dark"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Pesan Langsung via WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
