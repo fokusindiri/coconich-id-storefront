@@ -16,7 +16,7 @@ import { PRODUCTS } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
 export const metadata: Metadata = {
-  title: `${BUSINESS_INFO.brand} â€” Fresh Coconut Dessert`,
+  title: `${BUSINESS_INFO.brand} Fresh Coconut Dessert`,
   description: `Nikmati aneka dessert kelapa muda segar, jelly kelapa batok, puding kelapa, dan menu pilihan ${BUSINESS_INFO.brand} di Jakarta Barat.`,
 };
 
@@ -67,7 +67,7 @@ export default function HomePage() {
           <div className="space-y-6 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-secondary/40 bg-background px-3.5 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-soft">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Fresh Coconut Dessert â€¢ Jakarta Barat</span>
+              <span>Fresh Coconut Dessert Jakarta Barat</span>
             </div>
 
             <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-primary sm:text-5xl">
@@ -116,7 +116,7 @@ export default function HomePage() {
             <div className="relative aspect-square w-full max-w-[1080px] overflow-hidden rounded-3xl border border-secondary/45 bg-cream shadow-card ring-1 ring-ink/5">
               <Image
                 src="/images/jelly-batok-utama.jpg"
-                alt={`Coconut Jelly Batok ${BUSINESS_INFO.brand}`}
+                alt={`Jelly Kelapa Batok ${BUSINESS_INFO.brand}`}
                 fill
                 priority
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 540px"

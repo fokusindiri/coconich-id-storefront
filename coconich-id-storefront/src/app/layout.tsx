@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   keywords: [
     "Coconich.id",
     "Jelly Kelapa",
-    "Coconut Jelly Batok",
+    "Jelly kepala Batok",
     "Puding Kelapa",
     "Dessert Kelapa Muda",
     "Jakarta Barat",
