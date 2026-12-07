@@ -16,7 +16,7 @@ import { PRODUCTS } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
 export const metadata: Metadata = {
-  title: `${BUSINESS_INFO.brand} Fresh Coconut Dessert`,
+  title: `${BUSINESS_INFO.brand} ” Fresh Coconut Dessert`,
   description: `Nikmati aneka dessert kelapa muda segar, jelly kelapa batok, puding kelapa, dan menu pilihan ${BUSINESS_INFO.brand} di Jakarta Barat.`,
 };
 
@@ -80,6 +80,7 @@ export default function HomePage() {
               pas dinikmati kapan saja.
             </p>
 
+            
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/produk"
@@ -98,7 +99,18 @@ export default function HomePage() {
                 <MessageCircle className="h-4 w-4" />
                 <span>Pesan via WhatsApp</span>
               </a>
+
+              <a
+                href="https://gofood.link/a/Vc47Vzs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#E53935] px-6 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:bg-[#C62828]"
+              >
+                <span>Pesan via GoFood</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
+
 
             <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-secondary/30 pt-5 text-xs font-medium text-ink/70">
               <span className="inline-flex items-center gap-1.5">

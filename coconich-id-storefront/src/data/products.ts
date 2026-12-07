@@ -22,30 +22,30 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
 
 export const PRODUCTS: Product[] = [
   {
-    id: "prod-coconut-jelly-batok",
-    name: "Coconut Jelly Batok",
-    slug: "coconut-jelly-batok",
+    id: "prod-jelly-kelapa-batok",
+    name: "Jelly Kelapa  Batok",
+    slug: "jelly-kelapa-batok",
     price: 25000,
     category: "Jelly Kelapa",
     description:
       "Kreasi utama Coconich.id yang memadukan kesegaran air kelapa muda dengan tekstur jelly lembut, disajikan langsung di dalam batok kelapa asli untuk pengalaman menikmati dessert kelapa yang autentik dan menyegarkan.",
     image: "/images/jelly-batok-utama.jpg",
     images: [
-      "/images/coconut-jelly-batok-mix-fruit.jpg",
-      "/images/detail-coconut-jelly-batok-mix-fruit.jpg",
+      "/images/jelly-kelapa-batok-mix-fruit.jpg",
+      "/images/detail-jelly-kelapa-batok-mix-fruit.jpg",
       
     ],
     status: "Tersedia",
     featured: true,
   },
   {
-    id: "prod-coconut-jelly-batok-mix-fruit",
-    name: "Coconut Jelly Batok Mix Fruit",
-    slug: "coconut-jelly-batok-mix-fruit",
+    id: "prod-jelly-Kelapa-batok-mix-fruit",
+    name: "Jelly Kelapa Batok Mix Fruit",
+    slug: "jelly-Kelapa-batok-mix-fruit",
     price: 35000,
     category: "Jelly Kelapa",
     description:
-      "Sajian Coconut Jelly di dalam batok kelapa asli yang dilengkapi dengan potongan aneka buah segar sebagai topping, menghadirkan kombinasi rasa manis-segar yang kaya dalam satu sajian.",
+      "Sajian Jelly Kelapa di dalam batok kelapa asli yang dilengkapi dengan potongan aneka buah segar sebagai topping, menghadirkan kombinasi rasa manis-segar yang kaya dalam satu sajian.",
     image: "/images/coconut-jelly-batok-mix-fruit.jpg",
     images: [
       "/images/coconut-jelly-batok-mix-fruit.jpg",
@@ -55,9 +55,9 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
-    id: "prod-coconut-jelly-cup",
-    name: "Coconut Jelly Cup",
-    slug: "coconut-jelly-cup",
+    id: "prod-jelly- Kelapa-cup",
+    name: "Jelly-Kelapa Cup",
+    slug: "jelly-Kelapa-cup",
     price: 16000,
     category: "Jelly Kelapa",
     description:
